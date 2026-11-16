@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="p0" name="Компоненты — Портал">
-        <mxGraphModel dx="1459" dy="944" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="920" math="0" shadow="0">
+        <mxGraphModel dx="1475" dy="1098" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="920" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -140,7 +140,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="p1" name="Компоненты — Event Platform">
-        <mxGraphModel dx="1483" dy="959" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1010" math="0" shadow="0">
+        <mxGraphModel dx="1475" dy="1098" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1010" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -165,7 +165,7 @@
                 <mxCell id="dlq" parent="sb" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#e8eef7;strokeColor=#4a6d92;fontSize=12;fontColor=#14263a;" value="[Компонент] DLQ Manager&#xa;Kafka + Go&#xa;изоляция «ядовитых»" vertex="1">
                     <mxGeometry height="90" width="260" x="340" y="210" as="geometry"/>
                 </mxCell>
-                <mxCell id="acl" parent="sb" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#e8eef7;strokeColor=#4a6d92;fontSize=12;fontColor=#14263a;" value="[Компонент] ACL Adapters&#xa;Camel / Go&#xa;легаси → канонические события" vertex="1">
+                <mxCell id="acl" parent="sb" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#e8eef7;strokeColor=#4a6d92;fontSize=12;fontColor=#14263a;" value="[Компонент] ACL Adapters&#xa;Camel / Go&#xa;протокол, формат, маппинг;&#xa;функции ESB — стр. «Вывод Camel ESB»" vertex="1">
                     <mxGeometry height="90" width="260" x="710" y="280" as="geometry"/>
                 </mxCell>
                 <mxCell id="prod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#fff2cc;strokeColor=#b08d2e;fontSize=13;fontColor=#4a3a00;" value="Доменный сервис-продюсер&#xa;[контейнер]" vertex="1">
@@ -260,6 +260,65 @@
                 </mxCell>
                 <mxCell id="e14" edge="1" parent="1" source="plat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#3f5566;fontSize=11;fontColor=#1f2f3d;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" target="port" value="data products">
                     <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="p2" name="Компоненты — Вывод Camel ESB">
+        <mxGraphModel dx="1308" dy="974" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="ttl" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#14263a;" value="Куда переезжает функциональность Camel ESB при отключении (c4-component.md, раздел 2.4)" vertex="1">
+                    <mxGeometry height="32" width="1200" x="60" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#4a4a4a;" value="Серые пунктирные блоки — функции Camel, сгруппированные по новым владельцам. Платформа остаётся без бизнес-логики; ACL Adapter отвечает за протокол, формат и маппинг, но не за бизнес-правила." vertex="1">
+                    <mxGeometry height="40" width="1250" x="60" y="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="ln1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#7f8c99;dashed=1;dashPattern=8 6;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#33414f;" value="Домены-владельцы данных — Domain Model, Domain API, Event Handlers, Process Manager / Saga" vertex="1">
+                    <mxGeometry height="120" width="1260" x="60" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="f1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="ФЛК: бизнес-контроль&lt;br&gt;операционные пакетные задания;&lt;br&gt;идемпотентность — потребитель" vertex="1">
+                    <mxGeometry height="66" width="380" x="90" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Операционные потоковые трансформации&lt;br&gt;Kafka Streams / Flink&lt;br&gt;в сервисе-владельце" vertex="1">
+                    <mxGeometry height="66" width="380" x="490" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="f3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Бизнес-логика и оркестрация&lt;br&gt;Process Manager / Saga,&lt;br&gt;компенсирующие события" vertex="1">
+                    <mxGeometry height="66" width="380" x="890" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="ln2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#7f8c99;dashed=1;dashPattern=8 6;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#33414f;" value="Event Platform и границы сервисов — Schema Registry, продюсеры, входные адаптеры, Kafka, Outbox, DLQ" vertex="1">
+                    <mxGeometry height="120" width="1260" x="60" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="ФЛК: синтаксис&lt;br&gt;схема при публикации,&lt;br&gt;карантин для партнёров" vertex="1">
+                    <mxGeometry height="66" width="380" x="90" y="332" as="geometry"/>
+                </mxCell>
+                <mxCell id="f5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Маршрутизация&lt;br&gt;топики и подписки,&lt;br&gt;фильтр в консьюмере" vertex="1">
+                    <mxGeometry height="66" width="380" x="490" y="332" as="geometry"/>
+                </mxCell>
+                <mxCell id="f6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Надёжная доставка (at-least-once)&lt;br&gt;outbox, acks=all, retry, DLQ;&lt;br&gt;таймауты / circuit breaker — клиенты" vertex="1">
+                    <mxGeometry height="66" width="380" x="890" y="332" as="geometry"/>
+                </mxCell>
+                <mxCell id="ln3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#7f8c99;dashed=1;dashPattern=8 6;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#33414f;" value="Аналитический контур — Data Platform (Spark / dbt), Kafka Connect; публикация — Data Product Publisher домена" vertex="1">
+                    <mxGeometry height="120" width="1260" x="60" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="f7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Аналитические трансформации&lt;br&gt;пакетные — Spark/dbt;&lt;br&gt;потоковые — Kafka Streams/Flink" vertex="1">
+                    <mxGeometry height="66" width="380" x="90" y="482" as="geometry"/>
+                </mxCell>
+                <mxCell id="f8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="ФЛК: качество для аналитики&lt;br&gt;quality-тесты data product,&lt;br&gt;карантинная зона" vertex="1">
+                    <mxGeometry height="66" width="380" x="490" y="482" as="geometry"/>
+                </mxCell>
+                <mxCell id="ln4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=none;strokeColor=#7f8c99;dashed=1;dashPattern=8 6;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#33414f;" value="ACL Adapter (временный) и наблюдаемость" vertex="1">
+                    <mxGeometry height="120" width="1260" x="60" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="f9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Протоколы и адаптеры&lt;br&gt;SOAP, REST, FTP, JDBC, MQ&lt;br&gt;один адаптер на источник" vertex="1">
+                    <mxGeometry height="66" width="380" x="90" y="632" as="geometry"/>
+                </mxCell>
+                <mxCell id="f10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#f2f2f2;strokeColor=#8c8c8c;fontSize=12;fontColor=#3a3a3a;dashed=1;" value="Аудит, мониторинг, трассировка&lt;br&gt;correlation ID, OpenLineage,&lt;br&gt;Event Governance" vertex="1">
+                    <mxGeometry height="66" width="380" x="490" y="632" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#33414f;whiteSpace=wrap;" value="Вывод маршрута (риск A8): реестр и владелец → перенос функций → тесты и теневой прогон без бизнес-эффектов (финансовое расхождение ≤ 0,01%) → переключение с проверенным откатом и дренирование очереди → отключение после проверки зависимостей и полного бизнес-цикла, включая редкие задания. 30 дней без сообщений — только дополнительный сигнал. Новые маршруты запрещены с этапа 1." vertex="1">
+                    <mxGeometry height="70" width="1260" x="60" y="740" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
